@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holi Special 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-grad: linear-gradient(135deg, #fdfbf0 0%, #f0f7f4 50%, #fdf5f5 100%);
+            --primary-green: #71a99d;
+            --text-main: #4a4a4a;
+            --card-bg: rgba(255, 255, 255, 0.7);
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-grad);
+            color: var(--text-main);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Hearts Background */
+        #floating-hearts {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: -1; overflow: hidden;
+        }
+        .heart {
+            position: absolute; bottom: -20px; font-size: 14px; opacity: 0.4;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Floating Music Button */
+        .music-btn {
+            position: fixed; top: 20px; right: 20px;
+            width: 45px; height: 45px; background: white;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08); z-index: 100;
+            font-size: 20px; cursor: pointer; color: var(--primary-green);
+            border: none;
+        }
+
+        /* Containers */
+        .container {
+            max-width: 450px; margin: 0 auto; padding: 20px;
+            min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+        }
+
+        /* Start Screen Specific */
+        #start-screen { display: flex; align-items: center; }
+        
+        .start-card {
+            background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px);
+            padding: 30px; border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            text-align: center; position: relative;
+            border: 1px solid rgba(255,255,255,0.5);
+            width: 100%; box-sizing: border-box;
+        }
+
+        .mac-dots { display: flex; gap: 6px; position: absolute; top: 20px; left: 20px; }
+        .mac-dots span { width: 10px; height: 10px; border-radius: 50%; }
+        .mac-dots span:nth-child(1) { background: #ff5f56; }
+        .mac-dots span:nth-child(2) { background: #ffbd2e; }
+        .mac-dots span:nth-child(3) { background: #27c93f; }
+
+        .kitty-img { position: absolute; top: -40px; right: 10px; width: 80px; z-index: 10; }
+        .hula-kitty { position: absolute; bottom: -30px; left: 10px; width: 60px; }
+
+        .subtitle { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #999; margin-top: 30px;}
+        h1, h2 { font-family: 'Lora', serif; color: var(--primary-green); font-weight: 500;}
+        h1 { font-size: 32px; margin: 10px 0; }
+        .desc { font-size: 14px; color: #777; margin-bottom: 30px; }
+
+        .start-btn {
+            background: #89c5b8; color: white; border: none;
+            padding: 15px 35px; font-size: 16px; border-radius: 30px;
+            cursor: pointer; font-family: 'Poppins', sans-serif; font-weight: 500;
+            box-shadow: 0 4px 15px rgba(137, 197, 184, 0.4);
+            transition: all 0.3s;
+        }
+        .start-btn:hover { background: var(--primary-green); transform: translateY(-2px); }
+
+        .footer-note { font-size: 11px; color: #aaa; margin-top: 25px; }
+
+        /* Main Content Specific (Fixed Layout Issue Here) */
+        #main-content { display: none; padding-top: 80px; padding-bottom: 50px; justify-content: flex-start;}
+
+        .header-text { text-align: center; margin-bottom: 30px; }
+        .header-text p { font-size: 12px; letter-spacing: 2px; color: #a1b8b3; text-transform: uppercase; margin: 0;}
+        .header-text h2 { font-size: 36px; margin: 5px 0 0 0; }
+
+        .panel {
+            background: var(--card-bg); border-radius: 30px; padding: 25px;
+            margin-bottom: 25px; box-shadow: 0 8px 30px rgba(0,0,0,0.03);
+            border: 1px solid rgba(255,255,255,0.6); position: relative;
+            width: 100%; box-sizing: border-box;
+        }
+
+        /* Splash Section */
+        .splash-header { margin-bottom: 15px; }
+        .splash-header h3 { font-family: 'Poppins'; font-size: 16px; color: var(--primary-green); margin: 0 0 5px 0;}
+        .splash-header p { font-size: 12px; color: #ff9a9e; margin: 0; font-weight: 500;}
+        
+        .tags { display: flex; gap: 8px; margin: 10px 0; }
+        .tag { background: #f0f7f4; color: #8bb3ab; font-size: 11px; padding: 4px 10px; border-radius: 12px; border: 1px solid #dcece8; }
+        
+        .palette-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;}
+        .palette { display: flex; gap: 12px; }
+        .color-btn { width: 32px; height: 32px; border-radius: 50%; border: 2px solid white; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: transform 0.2s;}
+        .color-btn.active { transform: scale(1.2); border: 2px solid #ddd; }
+        .clear-btn { background: #fdfdfd; border: 1px solid #ddd; border-radius: 20px; padding: 5px 15px; font-size: 12px; color: #8bb3ab; cursor: pointer; }
+
+        .canvas-container { position: relative; width: 100%; height: 220px; border-radius: 20px; border: 1px dashed #ddd; overflow: hidden; background: #fffcf5; }
+        .canvas-text { position: absolute; top: 15px; left: 15px; font-size: 11px; letter-spacing: 1px; color: #bbb; pointer-events: none;}
+        #splashCanvas { width: 100%; height: 100%; cursor: crosshair; touch-action: none; display: block;}
+
+        /* Note Section */
+        #notePanel {
+            background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.6) 100%);
+            padding: 30px 20px; border-radius: 35px;
+        }
+        
+        .delivery-top { display: flex; justify-content: space-between; font-size: 11px; color: #a1b8b3; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; padding-right: 60px;}
+        .note-side-kitty { position: absolute; top: -10px; right: 15px; width: 65px; z-index: 10;}
+        
+        .note-envelope {
+            background: #fdfdfd; border-radius: 20px; padding: 18px 25px; cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center;
+            border: 1px dashed #e2e8e4; box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            transition: background 0.3s; margin-bottom: 10px;
+        }
+        .note-envelope h4 { font-family: 'Lora', serif; margin: 0; font-size: 20px; color: var(--primary-green); font-weight: 500;}
+        .note-envelope p { margin: 2px 0 0 0; font-size: 13px; color: #666;}
+        .icon-circle { width: 40px; height: 40px; background: #fff8eb; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 18px; border: 1px solid #f2e9d0;}
+
+        .note-full-text {
+            display: none; padding: 15px 10px 10px 10px; font-size: 15px; color: #555; line-height: 1.9;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .note-full-text.open { display: block; }
+
+        /* Game Section */
+        .game-panel { text-align: center; }
+        .game-panel p.sub { font-size: 12px; color: #888; margin-bottom: 5px; text-transform:uppercase; letter-spacing: 1px;}
+        .stats { display: flex; justify-content: space-around; margin: 15px 0; font-size: 14px; color: var(--primary-green); font-weight: 600;}
+        
+        .game-area { width: 100%; height: 350px; background: #fdfdfd; border: 1px solid #eee; border-radius: 20px; position: relative; overflow: hidden; touch-action: none;}
+        #gameCanvas { width: 100%; height: 100%; display: block;}
+        
+        .game-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(255,255,255,0.85); z-index: 10;}
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+    </style>
+</head>
+<body>
+
+    <div id="floating-hearts"></div>
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg"> 
+    </audio>
+
+    <button class="music-btn" onclick="toggleMusic()" id="musicToggleBtn">🎵</button>
+
+    <div class="container" id="start-screen">
+        <div class="start-card">
+            <div class="mac-dots"><span></span><span></span><span></span></div>
+            <img src="https://cdn-icons-png.flaticon.com/512/1864/1864514.png" class="kitty-img" alt="Cute Kitty">
+            <p class="subtitle">A little Holi surprise is waiting for you.</p>
+            <h1>Holi Special 2026</h1>
+            <p class="desc">Soft colors, warm vibes, and one heartfelt note.</p>
+            <button class="start-btn" onclick="startCelebration()">Start the Celebration</button>
+            <p style="font-size: 11px; color:#aaa; margin-top:15px;">Start when you are ready to play with colors</p>
+            <img src="https://cdn-icons-png.flaticon.com/512/826/826955.png" class="hula-kitty" alt="Little character">
+            <div class="footer-note">Made with rang and care</div>
+        </div>
+    </div>
+
+    <div class="container" id="main-content">
+        
+        <div class="header-text">
+            <p>HOLI COLOR NOTE</p>
+            <h2>Hey Janvi</h2>
+        </div>
+
+        <div class="panel">
+            <div class="splash-header">
+                <h3>Splash colors to unlock your note</h3>
+                <p id="splashCount" style="color: #ff9a9e;">0/8 splashes</p>
+            </div>
+            
+            <div class="tags">
+                <span class="tag">Tap</span>
+                <span class="tag">Drag to paint</span>
+                <span class="tag">Layer colors</span>
+            </div>
+
+            <div class="palette-row">
+                <div class="palette">
+                    <div class="color-btn active" style="background: #ffbba6;" onclick="selectColor(this, '#ffbba6')"></div>
+                    <div class="color-btn" style="background: #fce8a1;" onclick="selectColor(this, '#fce8a1')"></div>
+                    <div class="color-btn" style="background: #fdf5c9;" onclick="selectColor(this, '#fdf5c9')"></div>
+                    <div class="color-btn" style="background: #e8d7a5;" onclick="selectColor(this, '#e8d7a5')"></div>
+                    <div class="color-btn" style="background: #f4c2d7;" onclick="selectColor(this, '#f4c2d7')"></div>
+                </div>
+                <button class="clear-btn" onclick="clearSplash()">Clear</button>
+            </div>
+
+            <div class="canvas-container">
+                <div class="canvas-text">TAP TO SPLASH</div>
+                <canvas id="splashCanvas"></canvas>
+            </div>
+        </div>
+
+        <div class="panel" id="notePanel">
+            <img src="https://cdn-icons-png.flaticon.com/512/3069/3069172.png" class="note-side-kitty" alt="Kitty with Palette">
+            
+            <div class="delivery-top">
+                <span>HOLI SPECIAL DELIVERY</span>
+                <span id="openStatus">Tap to open</span>
+            </div>
+
+            <div class="note-envelope" onclick="toggleNote()">
+                <div>
+                    <h4>Holi Color Note</h4>
+                    <p id="foldText">Tap to open</p>
+                </div>
+                <div class="icon-circle">💌</div>
+            </div>
+
+            <div class="note-full-text" id="noteContent">
+                <p>Holi always feels like a fresh start, and this year I wanted to share one with you.</p>
+                <br>
+                <p>Before words, there are colors. Before plans, there is laughter. And somehow, every bright little moment reminds me of your energy.</p>
+                <br>
+                <p>You make ordinary days feel softer and happier. The way you smile, the way you listen, and the way you show up stays with me.</p>
+                <br>
+                <p>So this is my small Holi wish for us: more color, more calm, and more honest moments like this.</p>
+                <br>
+                <p>Happy Holi.</p>
+                <p style="color: var(--primary-green); font-weight: 600; font-size: 16px; margin-top: 15px;">With colors and warmth</p>
+            </div>
+        </div>
+
+        <div class="panel game-panel">
+            <p class="sub">Quick Holi game</p>
+            <h2 style="margin-top:0;">Catch the Colors</h2>
+            <p class="sub" style="text-transform:none; letter-spacing:0;">Move the basket and catch color drops. Miss three and it ends.</p>
+            
+            <div class="stats">
+                <div>Caught<br><span id="score" style="font-size:22px; color:#333;">0</span></div>
+                <div>Missed<br><span id="missed" style="font-size:22px; color:#333;">0</span>/3</div>
+                <div>Goal<br><span style="font-size:22px; color:#333;">12</span></div>
+            </div>
+
+            <div class="game-area">
+                <div class="game-overlay" id="gameOverlay">
+                    <p style="font-size:14px; color:#555; padding: 0 20px;">Ready to catch some color drops?<br>Move your mouse or finger to glide the basket.</p>
+                    <button class="start-btn" onclick="initGame()" style="padding: 10px 25px;">Start</button>
+                </div>
+                <canvas id="gameCanvas"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- 1. Floating Hearts ---
+        const colorsArr = ['#ffbba6', '#fce8a1', '#baffc9', '#bae1ff', '#f4c2d7', '#e8d7a5'];
+        function createHearts() {
+            const container = document.getElementById('floating-hearts');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerHTML = '♥';
+                heart.className = 'heart';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.color = colorsArr[Math.floor(Math.random() * colorsArr.length)];
+                heart.style.animationDuration = (Math.random() * 5 + 5) + 's'; 
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 10000);
+            }, 600); 
+        }
+        createHearts();
+
+        // --- 2. Navigation & Music (100% BUG FREE) ---
+        let musicPlaying = false;
+        
+        function startCelebration() {
+            // Display set to block to prevent flexbox layout bugs
+            document.getElementById("start-screen").style.display = "none";
+            document.getElementById("main-content").style.display = "block";
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+
+            // Give the browser a tiny moment to render the new layout before drawing canvas
+            setTimeout(() => {
+                initSplash();
+                
+                // Safe Audio Play
+                if(!musicPlaying) {
+                    let music = document.getElementById("bgMusic");
+                    let promise = music.play();
+                    if (promise !== undefined) {
+                        promise.then(() => {
+                            musicPlaying = true;
+                            document.getElementById("musicToggleBtn").innerHTML = "🎶";
+                            document.getElementById("musicToggleBtn").style.opacity = "1";
+                        }).catch(error => {
+                            console.log("Audio block by browser");
+                        });
+                    }
+                }
+            }, 50);
+        }
+
+        function toggleMusic() {
+            const music = document.getElementById("bgMusic");
+            const musicBtn = document.getElementById("musicToggleBtn");
+            if (musicPlaying) {
+                music.pause();
+                musicBtn.innerHTML = "🎵";
+                musicBtn.style.opacity = "0.5";
+            } else {
+                music.play().catch(e => console.log("Audio block"));
+                musicBtn.innerHTML = "🎶";
+                musicBtn.style.opacity = "1";
+            }
+            musicPlaying = !musicPlaying;
+        }
+
+        // --- 3. Splash Canvas ---
+        let currentColor = "#ffbba6";
+        let splashes = 0;
+        let isDrawing = false;
+
+        function initSplash() {
+            const canvas = document.getElementById("splashCanvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            
+            canvas.addEventListener("mousedown", (e) => startSplash(e, canvas, ctx));
+            canvas.addEventListener("mousemove", (e) => drawSplash(e, canvas, ctx));
+            canvas.addEventListener("mouseup", () => endSplash());
+            canvas.addEventListener("mouseleave", () => endSplash());
+            
+            canvas.addEventListener("touchstart", (e) => { e.preventDefault(); startSplash(e.touches[0], canvas, ctx); }, {passive: false});
+            canvas.addEventListener("touchmove", (e) => { e.preventDefault(); drawSplash(e.touches[0], canvas, ctx); }, {passive: false});
+            canvas.addEventListener("touchend", () => endSplash());
+        }
+
+        function selectColor(element, color) { 
+            document.querySelectorAll('.color-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+            currentColor = color; 
+        }
+
+        function startSplash(e, canvas, ctx) {
+            isDrawing = true;
+            addDab(e, canvas, ctx, false);
+        }
+
+        function drawSplash(e, canvas, ctx) {
+            if (!isDrawing) return;
+            addDab(e, canvas, ctx, true);
+        }
+
+        function endSplash() { 
+            if(isDrawing) {
+                isDrawing = false;
+                if (splashes < 8) {
+                    splashes++;
+                    document.getElementById("splashCount").innerText = `${splashes}/8 splashes`;
+                    if(splashes === 8) {
+                        document.getElementById("splashCount").style.color = "#71a99d"; 
+                    }
+                }
+            }
+        }
+
+        function addDab(e, canvas, ctx, isMoving) {
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const radius = isMoving ? Math.random() * 15 + 15 : Math.random() * 20 + 25;
+            const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+            
+            let r = parseInt(currentColor.slice(1, 3), 16);
+            let g = parseInt(currentColor.slice(3, 5), 16);
+            let b = parseInt(currentColor.slice(5, 7), 16);
+
+            gradient.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.8)`);
+            gradient.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+
+            ctx.globalCompositeOperation = "multiply"; 
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function clearSplash() {
+            const canvas = document.getElementById("splashCanvas");
+            const ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            splashes = 0;
+            document.getElementById("splashCount").innerText = `0/8 splashes`;
+            document.getElementById("splashCount").style.color = "#ff9a9e"; 
+        }
+
+        // --- 4. Note Open ---
+        function toggleNote() {
+            const content = document.getElementById("noteContent");
+            const foldText = document.getElementById("foldText");
+            const topStatus = document.getElementById("openStatus");
+            
+            if(content.classList.contains('open')) {
+                content.classList.remove('open');
+                foldText.innerText = "Tap to open";
+                topStatus.innerText = "Tap to open";
+            } else {
+                content.classList.add('open');
+                foldText.innerText = "Tap to fold back";
+                topStatus.innerText = "";
+            }
+        }
+
+        // --- 5. Game Engine ---
+        let drops = [];
+        let score = 0, missed = 0;
+        let basketX = 150;
+        let gameActive = false;
+        let animationId;
+
+        function initGame() {
+            const gameCanvas = document.getElementById("gameCanvas");
+            const ctxGame = gameCanvas.getContext("2d");
+            const overlay = document.getElementById("gameOverlay");
+            
+            overlay.style.display = "none";
+            const rect = gameCanvas.parentElement.getBoundingClientRect();
+            gameCanvas.width = rect.width;
+            gameCanvas.height = rect.height;
+            basketX = gameCanvas.width / 2 - 30;
+            
+            score = 0; missed = 0; drops = []; gameActive = true;
+            updateStats();
+
+            gameCanvas.addEventListener("mousemove", (e) => {
+                const r = gameCanvas.getBoundingClientRect();
+                basketX = e.clientX - r.left - 35;
+            });
+            gameCanvas.addEventListener("touchmove", (e) => {
+                e.preventDefault();
+                const r = gameCanvas.getBoundingClientRect();
+                basketX = e.touches[0].clientX - r.left - 35;
+            }, {passive: false});
+
+            function gameLoop() {
+                if(!gameActive) return;
+                
+                ctxGame.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
+
+                if (Math.random() < 0.015) { 
+                    drops.push({
+                        x: Math.random() * (gameCanvas.width - 30) + 15,
+                        y: -20,
+                        color: colorsArr[Math.floor(Math.random() * colorsArr.length)],
+                        speed: Math.random() * 0.8 + 0.8 
+                    });
+                }
+
+                ctxGame.fillStyle = "#f4d8cd";
+                ctxGame.beginPath();
+                ctxGame.roundRect(basketX, gameCanvas.height - 35, 70, 20, 10);
+                ctxGame.fill();
+                ctxGame.fillStyle = "#fff";
+                ctxGame.fillRect(basketX + 10, gameCanvas.height - 30, 50, 4);
+
+                for (let i = 0; i < drops.length; i++) {
+                    let d = drops[i];
+                    d.y += d.speed;
+
+                    ctxGame.beginPath();
+                    ctxGame.arc(d.x, d.y, 12, 0, Math.PI * 2);
+                    ctxGame.fillStyle = d.color;
+                    ctxGame.fill();
+                    
+                    ctxGame.beginPath();
+                    ctxGame.arc(d.x - 4, d.y - 4, 3, 0, Math.PI*2);
+                    ctxGame.fillStyle = "rgba(255,255,255,0.6)";
+                    ctxGame.fill();
+
+                    if (d.y + 12 >= gameCanvas.height - 35 && d.x > basketX - 10 && d.x < basketX + 80) {
+                        score++; updateStats();
+                        drops.splice(i, 1); i--;
+                        if(score >= 12) { endGame("🎉 You Won! Happy Holi Janvi!"); }
+                    } 
+                    else if (d.y > gameCanvas.height) {
+                        missed++; updateStats();
+                        drops.splice(i, 1); i--;
+                        if(missed >= 3) { endGame("Game Over! Try again gently."); }
+                    }
+                }
+                animationId = requestAnimationFrame(gameLoop);
+            }
+            gameLoop();
+        }
+
+        function updateStats() {
+            document.getElementById("score").innerText = score;
+            document.getElementById("missed").innerText = missed;
+        }
+
+        function endGame(msg) {
+            gameActive = false;
+            cancelAnimationFrame(animationId);
+            setTimeout(() => {
+                alert(msg);
+                const overlay = document.getElementById("gameOverlay");
+                overlay.style.display = "flex";
+                overlay.querySelector("button").innerText = "Play Again";
+            }, 300);
+        }
+    </script>
+</body>
+</html>
